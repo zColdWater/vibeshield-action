@@ -1,5 +1,5 @@
 name: "VibeShield Security Gate"
-description: "Pre-launch security gate for AI-built apps (Cursor, Lovable, Vercel, Supabase). Scans live preview URLs on every PR & posts a clean security score table."
+description: 'Pre-launch security gate for Next.js, Supabase & Vercel apps: leaked secrets, RLS, headers & PR summary.'
 author: "ShipBastion (zColdWater)"
 branding:
   icon: "shield"
