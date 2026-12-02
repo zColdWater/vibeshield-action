@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 Top 60 Dev &amp; AI Apps RFC 9116 security.txt, Sourcemap &amp; Browser Isolation Benchmark | VibeShield</title>
+  <meta name="description" content="Passive empirical audit of 60 leading developer and AI web apps (Nov 2026): 36.7% lack RFC 9116 security.txt, 1.7% expose production JS sourcemaps, mean score 56.7/100.">
+  <link rel="canonical" href="https://zcoldwater.github.io/vibeshield-action/security-txt-sourcemap-benchmark-2026.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="2026 Top 60 Dev &amp; AI Apps security.txt, Sourcemap &amp; Isolation Benchmark (N=60)">
+  <meta property="og:description" content="We audited 60 production developer and AI web apps: 43.3% ship valid RFC 9116 security.txt, 1.7% leak production JS sourcemaps, and only 20% set COOP.">
+  <meta property="og:url" content="https://zcoldwater.github.io/vibeshield-action/security-txt-sourcemap-benchmark-2026.html">
+  <meta property="og:image" content="https://brand.shipbastion.com/assets/cover-vibeshield-2usd.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://brand.shipbastion.com/assets/cover-vibeshield-2usd.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"2026 Developer & AI Web App RFC 9116 security.txt, Source-Map Exposure & Browser Isolation Benchmark (N=60)","description":"Empirical passive HTTP & bundle hygiene benchmark of 60 leading developer and AI web apps measured in November 2026 (mean score 56.7/100).","url":"https://zcoldwater.github.io/vibeshield-action/security-txt-sourcemap-benchmark-2026.html","distribution":{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://zcoldwater.github.io/vibeshield-action/security-txt-sourcemap-benchmark-2026.json"},"creator":{"@type":"Organization","name":"OmniForge Security Research","url":"https://shipbastion.com"}}</script>
+  <style>
+    :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--accent:#059669;--accent-dark:#047857;--warn:#d97706;--bad:#dc2626}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+    .wrap{max-width:1120px;margin:0 auto;padding:36px 20px 64px}
+    .eyebrow{font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)}
+    h1{font-size:30px;line-height:1.2;margin:8px 0 12px;letter-spacing:-0.02em}
+    .lede{color:var(--muted);max-width:820px;font-size:16px;margin:0 0 24px}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0 28px}
+    .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+    .kpi .num{font-size:28px;font-weight:800;letter-spacing:-0.02em}
+    .kpi .lbl{font-size:13px;color:var(--muted);margin-top:4px}
+    .scanner-box{background:#0f172a;color:#f8fafc;border-radius:12px;padding:22px;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+    .scanner-box h2{margin:0 0 4px;font-size:18px;color:#fff}
+    .scanner-box p{margin:0;font-size:14px;color:#cbd5e1}
+    .scan-form{display:flex;gap:8px;flex-wrap:wrap}
+    .scan-form input{padding:10px 14px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#fff;min-width:240px;font-size:14px}
+    .scan-form button{padding:10px 18px;border-radius:7px;border:0;background:#10b981;color:#052e16;font-weight:700;cursor:pointer;font-size:14px}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+    .pill{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;cursor:pointer;color:var(--muted)}
+    .pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .search{padding:7px 12px;border-radius:7px;border:1px solid var(--line);font-size:13px;min-width:210px}
+    .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+    th{background:#f1f5f9;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:#334155}
+    .tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:12px;font-weight:600}
+    .ok{background:#d1fae5;color:#065f46}
+    .warn{background:#fef3c7;color:#92400e}
+    .bad{background:#fee2e2;color:#991b1b}
+    .audit-link{color:var(--accent-dark);font-weight:600;text-decoration:none}
+    .audit-link:hover{text-decoration:underline}
+    .footer-links{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+    .footer-links a{color:var(--accent-dark);text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Empirical Web App Hygiene Research · November 2026 · N=60</div>
+    <h1>RFC 9116 <code>security.txt</code>, Production Sourcemaps &amp; Browser Isolation Across 60 Developer &amp; AI Web Apps</h1>
+    <p class="lede">We ran passive, read-only HTTPS and entry-bundle checks across 60 widely used developer infrastructure, database, and AI platforms. While transport encryption is universal, vulnerability disclosure files (<code>/.well-known/security.txt</code>), cross-origin window isolation (<code>COOP</code>), and browser feature lockdowns (<code>Permissions-Policy</code>) remain surprisingly inconsistent.</p>
+
+    <div class="kpis">
+      <div class="kpi"><div class="num">56.7/100</div><div class="lbl">Mean Hygiene Score (N=60)</div></div>
+      <div class="kpi"><div class="num">43.3%</div><div class="lbl">Valid RFC 9116 <code>security.txt</code> (26/60)</div></div>
+      <div class="kpi"><div class="num">1.7%</div><div class="lbl">Expose Production JS Sourcemaps (1/60)</div></div>
+      <div class="kpi"><div class="num">18.3%</div><div class="lbl">Ship <code>Permissions-Policy</code> (11/60)</div></div>
+      <div class="kpi"><div class="num">20%</div><div class="lbl">Set <code>Cross-Origin-Opener-Policy</code> (12/60)</div></div>
+    </div>
+
+    <div class="scanner-box">
+      <div>
+        <h2>Test Your Own Domain with VibeShield (116 Passive Checks)</h2>
+        <p>Scan client JS bundles for leaked API keys, open Supabase RLS tables, exposed sourcemaps, and CSP/HSTS/COOP headers in seconds.</p>
+      </div>
+      <form class="scan-form" id="liveScanForm">
+        <input type="text" id="domainInput" placeholder="your-app.com" aria-label="Domain to scan" required>
+        <button type="submit">Run Free Deep Scan -&gt;</button>
+      </form>
+    </div>
+
+    <div class="controls" id="catBar">
+      <button type="button" class="pill active" data-cat="ALL">All (60)</button>
+      <button type="button" class="pill" data-cat="Cloud & Edge">Cloud &amp; Edge</button>
+      <button type="button" class="pill" data-cat="Database & BaaS">Database &amp; BaaS</button>
+      <button type="button" class="pill" data-cat="AI Coding & Builders">AI Coding &amp; Builders</button>
+      <button type="button" class="pill" data-cat="AI Labs & Inference">AI Labs &amp; Inference</button>
+      <button type="button" class="pill" data-cat="Auth, Payments & Email">Auth, Payments &amp; Email</button>
+      <button type="button" class="pill" data-cat="Dev SaaS & Docs">Dev SaaS &amp; Docs</button>
+      <input type="search" class="search" id="searchBox" placeholder="Filter domain...">
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Domain</th>
+            <th>Category</th>
+            <th>Score</th>
+            <th>RFC 9116 security.txt</th>
+            <th>JS Sourcemap</th>
+            <th>Permissions-Policy</th>
+            <th>COOP</th>
+            <th>Live 116-Check Audit</th>
+          </tr>
+        </thead>
+        <tbody id="benchBody"></tbody>
+      </table>
+    </div>
+
+    <div class="footer-links">
+      <p><strong>Open Dataset &amp; Companion Studies:</strong>
+        <a href="https://zcoldwater.github.io/vibeshield-action/security-txt-sourcemap-benchmark-2026.json">Download Raw JSON (N=60)</a> ·
+        <a href="https://zcoldwater.github.io/vibeshield-cli/web-security-headers-benchmark-2026.html" rel="noopener">60-SaaS CSP &amp; TLS Headers Benchmark</a> ·
+        <a href="https://zcoldwater.github.io/citeready-cli/ai-search-readiness-benchmark-2026.html" rel="noopener">50-SaaS AI Search &amp; /llms.txt Benchmark</a> ·
+        <a href="https://github.com/zColdWater/vibeshield-action" rel="noopener">VibeShield GitHub Action (MIT)</a> ·
+        <a href="https://shipbastion.com" rel="noopener">OmniForge Pre-Launch Suite</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    const ROWS = [{"domain":"lovable.dev","category":"AI Coding & Builders","httpStatus":403,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":true,"corp":true,"permissionsPolicy":true,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":false,"score":100,"grade":"A"},{"domain":"perplexity.ai","category":"AI Labs & Inference","httpStatus":403,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":true,"corp":true,"permissionsPolicy":true,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":false,"score":100,"grade":"A"},{"domain":"raycast.com","category":"AI Coding & Builders","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":true,"corp":false,"permissionsPolicy":true,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":100,"grade":"A"},{"domain":"ngrok.com","category":"Cloud & Edge","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":true,"corp":false,"permissionsPolicy":true,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":false,"score":90,"grade":"A"},{"domain":"cloudflare.com","category":"Cloud & Edge","httpStatus":200,"securityTxt":"incomplete_or_expired","hasContact":true,"hasExpires":false,"expiresValid":false,"coop":true,"corp":true,"permissionsPolicy":true,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":85,"grade":"A"},{"domain":"fly.io","category":"Cloud & Edge","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":true,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":85,"grade":"A"},{"domain":"huggingface.co","category":"AI Labs & Inference","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":true,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":85,"grade":"A"},{"domain":"mistral.ai","category":"AI Labs & Inference","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":true,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":85,"grade":"A"},{"domain":"stripe.com","category":"Auth, Payments & Email","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":true,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":85,"grade":"A"},{"domain":"anthropic.com","category":"AI Labs & Inference","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":70,"grade":"B"},{"domain":"appwrite.io","category":"Database & BaaS","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":false,"score":70,"grade":"B"},{"domain":"convex.dev","category":"Database & BaaS","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":70,"grade":"B"},{"domain":"digitalocean.com","category":"Cloud & Edge","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":70,"grade":"B"},{"domain":"dub.co","category":"Auth, Payments & Email","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":70,"grade":"B"},{"domain":"gitbook.com","category":"Dev SaaS & Docs","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":70,"grade":"B"},{"domain":"linear.app","category":"Dev SaaS & Docs","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":70,"grade":"B"},{"domain":"plausible.io","category":"Auth, Payments & Email","httpStatus":200,"securityTxt":"incomplete_or_expired","hasContact":true,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":true,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":70,"grade":"B"},{"domain":"render.com","category":"Cloud & Edge","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":70,"grade":"B"},{"domain":"resend.com","category":"Auth, Payments & Email","httpStatus":200,"securityTxt":"incomplete_or_expired","hasContact":true,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":true,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":70,"grade":"B"},{"domain":"tailscale.com","category":"Cloud & Edge","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":70,"grade":"B"},{"domain":"together.ai","category":"AI Labs & Inference","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":70,"grade":"B"},{"domain":"trigger.dev","category":"AI Coding & Builders","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":70,"grade":"B"},{"domain":"auth0.com","category":"Auth, Payments & Email","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":60,"grade":"C"},{"domain":"cal.com","category":"Dev SaaS & Docs","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":60,"grade":"C"},{"domain":"clerk.com","category":"Auth, Payments & Email","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":60,"grade":"C"},{"domain":"loom.com","category":"Dev SaaS & Docs","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":60,"grade":"C"},{"domain":"posthog.com","category":"Auth, Payments & Email","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":false,"score":60,"grade":"C"},{"domain":"upstash.com","category":"Database & BaaS","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":60,"grade":"C"},{"domain":"vercel.com","category":"Cloud & Edge","httpStatus":200,"securityTxt":"valid","hasContact":true,"hasExpires":true,"expiresValid":true,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":60,"grade":"C"},{"domain":"groq.com","category":"AI Labs & Inference","httpStatus":200,"securityTxt":"incomplete_or_expired","hasContact":true,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":55,"grade":"C"},{"domain":"openai.com","category":"AI Labs & Inference","httpStatus":200,"securityTxt":"incomplete_or_expired","hasContact":true,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":55,"grade":"C"},{"domain":"sanity.io","category":"Dev SaaS & Docs","httpStatus":200,"securityTxt":"incomplete_or_expired","hasContact":true,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":55,"grade":"C"},{"domain":"turso.tech","category":"Database & BaaS","httpStatus":200,"securityTxt":"incomplete_or_expired","hasContact":true,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":55,"grade":"C"},{"domain":"v0.dev","category":"AI Coding & Builders","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":true,"corp":false,"permissionsPolicy":true,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":55,"grade":"C"},{"domain":"weaviate.io","category":"Database & BaaS","httpStatus":200,"securityTxt":"incomplete_or_expired","hasContact":true,"hasExpires":true,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":55,"grade":"C"},{"domain":"bolt.new","category":"AI Coding & Builders","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":true,"corp":true,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":false,"score":50,"grade":"D"},{"domain":"modal.com","category":"Cloud & Edge","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":true,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":false,"score":50,"grade":"D"},{"domain":"netlify.com","category":"Cloud & Edge","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":true,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":50,"grade":"D"},{"domain":"replicate.com","category":"AI Labs & Inference","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":true,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":false,"score":50,"grade":"D"},{"domain":"warp.dev","category":"AI Coding & Builders","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":true,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":50,"grade":"D"},{"domain":"cursor.com","category":"AI Coding & Builders","httpStatus":200,"securityTxt":"incomplete_or_expired","hasContact":true,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":45,"grade":"D"},{"domain":"neon.tech","category":"Database & BaaS","httpStatus":200,"securityTxt":"incomplete_or_expired","hasContact":true,"hasExpires":true,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":45,"grade":"D"},{"domain":"sentry.io","category":"Auth, Payments & Email","httpStatus":200,"securityTxt":"incomplete_or_expired","hasContact":true,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":45,"grade":"D"},{"domain":"supabase.com","category":"Database & BaaS","httpStatus":200,"securityTxt":"incomplete_or_expired","hasContact":true,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":45,"grade":"D"},{"domain":"directus.io","category":"Dev SaaS & Docs","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":35,"grade":"F"},{"domain":"hashnode.com","category":"Dev SaaS & Docs","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":35,"grade":"F"},{"domain":"langchain.com","category":"AI Labs & Inference","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":35,"grade":"F"},{"domain":"mintlify.com","category":"Dev SaaS & Docs","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":35,"grade":"F"},{"domain":"pinecone.io","category":"Database & BaaS","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":35,"grade":"F"},{"domain":"planetscale.com","category":"Database & BaaS","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":false,"score":35,"grade":"F"},{"domain":"postmarkapp.com","category":"Auth, Payments & Email","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":35,"grade":"F"},{"domain":"qdrant.tech","category":"Database & BaaS","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":false,"score":35,"grade":"F"},{"domain":"railway.com","category":"Cloud & Edge","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":false,"score":35,"grade":"F"},{"domain":"workos.com","category":"Auth, Payments & Email","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":false,"score":35,"grade":"F"},{"domain":"zed.dev","category":"AI Coding & Builders","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":false,"jsChecked":true,"score":35,"grade":"F"},{"domain":"llamaindex.ai","category":"AI Labs & Inference","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":25,"grade":"F"},{"domain":"payloadcms.com","category":"Dev SaaS & Docs","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":25,"grade":"F"},{"domain":"readme.com","category":"Dev SaaS & Docs","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":25,"grade":"F"},{"domain":"windsurf.com","category":"AI Coding & Builders","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":true,"sourcemapExposed":false,"jsChecked":true,"score":25,"grade":"F"},{"domain":"replit.com","category":"AI Coding & Builders","httpStatus":200,"securityTxt":"missing","hasContact":false,"hasExpires":false,"expiresValid":false,"coop":false,"corp":false,"permissionsPolicy":false,"corsWildcard":false,"sourcemapExposed":true,"jsChecked":true,"score":10,"grade":"F"}];
+    let curCat = "ALL";
+    let q = "";
+
+    function opTrack(ev, extra) {
+      try {
+        const payload = JSON.stringify(Object.assign({
+          site: "vibeshield-action-bench",
+          event: ev,
+          path: location.pathname,
+          ref: document.referrer || "",
+          ts: Date.now()
+        }, extra || {}));
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon("https://api.shipbastion.com/v1/telemetry", payload);
+        } else {
+          fetch("https://api.shipbastion.com/v1/telemetry", { method: "POST", body: payload, keepalive: true }).catch(function(){});
+        }
+      } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function render() {
+      const tb = document.getElementById("benchBody");
+      const filtered = ROWS.filter(function(r) {
+        if (curCat !== "ALL" && r.category !== curCat) return false;
+        if (q && r.domain.toLowerCase().indexOf(q.toLowerCase()) === -1) return false;
+        return true;
+      });
+      tb.innerHTML = filtered.map(function(r, idx) {
+        const secBadge = r.securityTxt === "valid"
+          ? '<span class="tag ok">Valid (RFC 9116)</span>'
+          : (r.securityTxt === "incomplete_or_expired" ? '<span class="tag warn">Expired / Partial</span>' : '<span class="tag bad">Missing</span>');
+        const mapBadge = r.sourcemapExposed
+          ? '<span class="tag bad">Exposed (.map)</span>'
+          : '<span class="tag ok">Not Exposed</span>';
+        const ppBadge = r.permissionsPolicy ? '<span class="tag ok">Present</span>' : '<span class="tag warn">Missing</span>';
+        const coopBadge = r.coop ? '<span class="tag ok">Isolated</span>' : '<span class="tag warn">Unset</span>';
+        return '<tr>' +
+          '<td>' + (idx + 1) + '</td>' +
+          '<td><strong>' + esc(r.domain) + '</strong></td>' +
+          '<td>' + esc(r.category) + '</td>' +
+          '<td><strong>' + r.score + '/100</strong> (' + r.grade + ')</td>' +
+          '<td>' + secBadge + '</td>' +
+          '<td>' + mapBadge + '</td>' +
+          '<td>' + ppBadge + '</td>' +
+          '<td>' + coopBadge + '</td>' +
+          '<td><a class="audit-link" href="https://shipbastion.com/?url=' + encodeURIComponent(r.domain) + '" target="_blank" rel="noopener">Re-Scan -&gt;</a></td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    document.querySelectorAll("#catBar .pill").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        curCat = btn.getAttribute("data-cat") || "ALL";
+        document.querySelectorAll("#catBar .pill").forEach(function(b) { b.classList.toggle("active", b === btn); });
+        render();
+      });
+    });
+    document.getElementById("searchBox").addEventListener("input", function(e) {
+      q = e.target.value || "";
+      render();
+    });
+    document.getElementById("liveScanForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const d = (document.getElementById("domainInput").value || "").trim().replace(/^https?:\/\//i, "").split("/")[0];
+      if (!d) return;
+      opTrack("scan", { target: d });
+      window.open("https://shipbastion.com/?url=" + encodeURIComponent(d), "_blank", "noopener");
+    });
+
+    render();
+    opTrack("pageview");
+  })();
+  </script>
+</body>
+</html>

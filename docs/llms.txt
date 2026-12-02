@@ -1,0 +1,9 @@
+# VibeShield GitHub Action (zColdWater/vibeshield-action@v1)
+
+> Zero-dependency GitHub Action and 6-phase web security scanner for Next.js, Vite, Cursor, Lovable, Bolt, Supabase, and Firebase applications.
+
+- Interactive 6-Phase 116-Check Deep Scanner (Free Scan, $2 Single-App Fix Unlock): https://shipbastion.com/?ref=llms-vibeshield-action
+- GitHub Action Repository: https://github.com/zColdWater/vibeshield-action
+- Documentation: https://zcoldwater.github.io/vibeshield-action/
+- Single-App Fix Unlock ($2 Launch Special, reg. $9): https://shipbastion.com/#pricing
+- OmniForge Complete Suite ($5 Launch Special, reg. $29): https://shipbastion.com/#pricing

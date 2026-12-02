@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VibeShield GitHub Action (@v1) — Supabase RLS &amp; Frontend JS Secret CI Gate</title>
+  <meta name="description" content="Block leaked API keys in Next.js/Vite JS bundles, exposed Supabase RLS tables, and missing CSP/HSTS headers in GitHub Actions. Free 116-check web scan + $2 Launch Special fix patches." />
+  <link rel="canonical" href="https://zcoldwater.github.io/vibeshield-action/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VibeShield GitHub Action & v7.0 Deep Scanner",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, macOS, Windows, Web",
+    "url": "https://shipbastion.com",
+    "offers": {
+      "@type": "Offer",
+      "price": "2.00",
+      "priceCurrency": "USD",
+      "url": "https://shipbastion.com/#pricing"
+    }
+  }
+  </script>
+  <style>
+    :root { --bg:#0d0f0d; --panel:#131714; --border:#222b24; --text:#f1f5f2; --muted:#94a398; --mint:#4ade80; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    a { color:var(--mint); text-decoration:none; }
+    .wrap { max-width:980px; margin:0 auto; padding:0 22px; }
+    header { border-bottom:1px solid var(--border); padding:16px 0; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:11px 18px; border-radius:8px; font-weight:700; font-size:0.92rem; background:var(--mint); color:#052e16; }
+    .btn-sec { background:var(--panel); color:var(--text); border:1px solid var(--border); }
+    .hero { padding:56px 0 36px; text-align:center; }
+    h1 { font-size:clamp(1.9rem,4vw,2.9rem); line-height:1.14; margin:12px auto 16px; max-width:800px; }
+    pre { background:#080a08; border:1px solid var(--border); border-radius:10px; padding:16px; text-align:left; overflow-x:auto; color:#d1fae5; max-width:740px; margin:24px auto; font-size:0.86rem; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin:32px 0 48px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; }
+    footer { border-top:1px solid var(--border); padding:26px 0 40px; text-align:center; color:var(--muted); font-size:0.86rem; }
+  </style>
+  <meta property="og:image" content="https://brand.shipbastion.com/assets/cover-vibeshield-2usd.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://brand.shipbastion.com/assets/cover-vibeshield-2usd.png">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <strong style="color:#fff;">VibeShield Action (@v1)</strong>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <a href="https://shipbastion.com/?ref=pages-vibeshield-action" rel="noopener">6-Phase Live Scanner</a>
+        <a href="https://github.com/zColdWater/vibeshield-action" rel="noopener">GitHub Repo</a>
+        <a class="btn" href="https://shipbastion.com/#pricing" rel="noopener">Unlock Fix Patches ($2 ~~$9~~)</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <p style="color:var(--mint);font-weight:700;margin:0;">GITHUB ACTION · NEXT.JS · VITE · SUPABASE RLS · FIREBASE</p>
+      <h1>Stop Leaked Frontend API Keys &amp; Open Supabase Tables Before Merge</h1>
+  <div style="background:#111827;border:1px solid #10b981;border-radius:10px;padding:18px;margin:18px 0">
+    <form id="heroInstantScanForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <input id="heroDomInput" type="text" placeholder="supabase.com" aria-label="Domain to audit" required style="flex:1;min-width:220px;padding:10px 14px;border-radius:7px;border:1px solid #374151;background:#0b0f17;color:#fff;font-size:15px">
+      <button type="submit" style="padding:10px 18px;border-radius:7px;border:0;background:#10b981;color:#052e16;font-weight:700;font-size:14.5px;cursor:pointer">Run Free 116-Check Scan -></button>
+    </form>
+    <pre style="margin:12px 0 0;font-size:12.5px">curl -fsSL https://shipbastion.com/cli.sh | sh -s -- supabase.com</pre>
+  </div>
+      <p style="color:var(--muted);max-width:680px;margin:0 auto 24px;">Add a 1-line CI security gate to every PR, or run our full 6-phase 116-check live cloud audit with instant Cursor, Lovable, and Supabase RLS SQL remediation patches.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn" href="https://shipbastion.com/?ref=pages-vibeshield-hero" rel="noopener">Run Free 116-Check Deep Scan</a>
+        <a class="btn btn-sec" href="https://shipbastion.com/?url=https://supabase.com&amp;ref=pages-vibeshield-sample" rel="noopener">Preview Sample Unlocked Fix</a>
+      </div>
+      <pre>- uses: zColdWater/vibeshield-action@v1
+  with:
+    url: "https://your-app.vercel.app"
+    min-score: "80"
+    fail-on-secrets: "true"
+    fail-on-rls: "true"</pre>
+    </section>
+    <section class="cards">
+      <div class="card">
+        <h3 style="margin-top:0;">JS Bundle Secret Unpacker</h3>
+        <p style="color:var(--muted);margin:0;">Extracts client JavaScript chunks to detect leaked OpenAI, Anthropic, Stripe, AWS, GitHub, Resend, and PEM private keys before deployment.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Supabase RLS &amp; Dotfile Gate</h3>
+        <p style="color:var(--muted);margin:0;">Catches catastrophic <code>service_role</code> JWT leaks, publicly enumerable PostgREST schemas, and exposed <code>/.env</code> files with SPA false-positive filtering.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">$2 Launch Special Fix Unlock</h3>
+        <p style="color:var(--muted);margin:0;">Free full 6-phase scan on <a href="https://shipbastion.com/?ref=pages-vibeshield-card">shipbastion.com</a>. Unlock exact file evidence &amp; SQL fix patches for $2 (reg. $9), or all 3 suites for $5.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="https://shipbastion.com/?ref=pages-vibeshield-footer">VibeShield Workbench</a> ·
+      <a href="https://brand.shipbastion.com/?ref=pages-vibeshield-footer">Free 78-TLD Domain Checker</a> ·
+      <a href="https://shipbastion.com/#pricing">Complete 3-in-1 Suite ($5)</a> ·
+      <a href="./llms.txt">llms.txt</a>
+    </div>
+  </footer>
+<p style="margin-top:24px;font-size:14px"><a href="https://zcoldwater.github.io/vibeshield-cli/web-security-headers-benchmark-2026.html" rel="noopener">2026 Empirical Benchmark: Security Headers & TLS Across 60 Active Indie SaaS Apps</a> · <a href="https://zcoldwater.github.io/citeready-cli/ai-search-readiness-benchmark-2026.html" rel="noopener">Top 50 AI &amp; Dev SaaS /llms.txt Benchmark</a></p>
+<p style="margin-top:12px;font-size:14px"><a href="https://zcoldwater.github.io/vibeshield-action/security-txt-sourcemap-benchmark-2026.html" rel="noopener">New: 2026 Top 60 Dev &amp; AI Apps RFC 9116 security.txt &amp; Sourcemap Benchmark</a></p>
+
+  <script>
+  (function(){
+    function opTrack(ev, extra) {
+      try {
+        var payload = JSON.stringify(Object.assign({ site: "vibeshield-action", event: ev, path: location.pathname, ref: document.referrer || "", ts: Date.now() }, extra || {}));
+        if (navigator.sendBeacon) navigator.sendBeacon("https://api.shipbastion.com/v1/telemetry", payload);
+        else fetch("https://api.shipbastion.com/v1/telemetry", { method: "POST", body: payload, keepalive: true }).catch(function(){});
+      } catch (e) {}
+    }
+    var f = document.getElementById("heroInstantScanForm");
+    if (f) {
+      f.addEventListener("submit", function(e){
+        e.preventDefault();
+        var d = (document.getElementById("heroDomInput").value || "").trim().replace(/^https?:\/\//i, "").split("/")[0];
+        if (!d) return;
+        opTrack("scan", { target: d });
+        window.open("https://shipbastion.com/?url=" + encodeURIComponent(d), "_blank", "noopener");
+      });
+    }
+    opTrack("pageview");
+  })();
+  </script>
+</body>
+</html>

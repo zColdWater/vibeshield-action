@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free RFC 9116 security.txt &amp; Next.js / Vercel CSP Header Generator | VibeShield</title>
+  <meta name="description" content="Generate a standards-compliant RFC 9116 /.well-known/security.txt file and strict Next.js / Vercel Content-Security-Policy + COOP + Permissions-Policy headers in seconds.">
+  <link rel="canonical" href="https://zcoldwater.github.io/vibeshield-action/security-txt-generator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free RFC 9116 security.txt &amp; Next.js / Vercel CSP Generator | VibeShield">
+  <meta property="og:description" content="56.7% of top developer &amp; AI apps lack a valid RFC 9116 security.txt. Generate yours plus strict CSP/HSTS/COOP headers and verify live.">
+  <meta property="og:url" content="https://zcoldwater.github.io/vibeshield-action/security-txt-generator.html">
+  <meta property="og:image" content="https://brand.shipbastion.com/assets/cover-vibeshield-2usd.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://brand.shipbastion.com/assets/cover-vibeshield-2usd.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"VibeShield RFC 9116 security.txt & Strict CSP Header Generator","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://zcoldwater.github.io/vibeshield-action/security-txt-generator.html"}</script>
+  <style>
+    :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--accent:#059669;--accent-dark:#047857}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+    .wrap{max-width:980px;margin:0 auto;padding:36px 20px 64px}
+    .eyebrow{font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)}
+    h1{font-size:29px;margin:8px 0 10px;letter-spacing:-0.02em}
+    .lede{color:var(--muted);margin:0 0 24px;max-width:760px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+    label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+    input,select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:7px;font-size:14px}
+    pre{background:#0f172a;color:#a7f3d0;padding:16px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:10px 0}
+    .btn{display:inline-block;padding:9px 16px;border-radius:7px;border:0;background:var(--ink);color:#fff;font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:none}
+    .btn-green{background:#10b981;color:#052e16;font-weight:700}
+    .cta-strip{background:#0f172a;color:#fff;border-radius:12px;padding:20px;margin-top:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+    .cta-strip p{margin:4px 0 0;color:#cbd5e1;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Free Developer Hardening Utility · RFC 9116 + OWASP Headers</div>
+    <h1>RFC 9116 <code>/.well-known/security.txt</code> &amp; Next.js / Vercel Header Generator</h1>
+    <p class="lede">In our <a href="security-txt-sourcemap-benchmark-2026.html">2026 audit of 60 top developer &amp; AI apps</a>, 56.7% lacked a valid, unexpired <code>security.txt</code> and over 80% omitted <code>Permissions-Policy</code> and <code>COOP</code>. Generate ready-to-commit files below, then verify your live deployment.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin-top:0;font-size:18px">1. Configure Your Domain</h2>
+        <label for="dom">Production Domain</label>
+        <input id="dom" type="text" value="example.com" placeholder="your-app.com">
+        <label for="email">Security Contact Email or URL</label>
+        <input id="email" type="text" value="mailto:security@example.com" placeholder="mailto:security@your-app.com">
+        <label for="lang">Preferred Languages</label>
+        <input id="lang" type="text" value="en" placeholder="en, zh">
+        <label for="stack">Target Framework Config</label>
+        <select id="stack">
+          <option value="vercel">vercel.json (Vercel / Static /Vite)</option>
+          <option value="nextjs">next.config.mjs (Next.js App Router)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;font-size:18px">2. Copy <code>public/.well-known/security.txt</code></h2>
+        <pre id="secOut"></pre>
+        <button type="button" class="btn" id="copySecBtn">Copy security.txt</button>
+
+        <h2 style="margin-top:18px;font-size:18px">3. Copy Hardened Security Headers</h2>
+        <pre id="hdrOut"></pre>
+        <button type="button" class="btn" id="copyHdrBtn">Copy Header Config</button>
+      </div>
+    </div>
+
+    <div class="cta-strip">
+      <div>
+        <strong style="font-size:17px">Run a Live 116-Check Deep Scan on Your Deployed Site</strong>
+        <p>Check client JS bundles for leaked API keys, open Supabase RLS tables, exposed sourcemaps, and full CSP/HSTS grading ($2 Launch Special unlocks tailored copy-paste fixes).</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-green" id="scanLiveBtn" href="https://shipbastion.com" target="_blank" rel="noopener">Scan Domain on VibeShield -&gt;</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    function opTrack(ev, extra) {
+      try {
+        var payload = JSON.stringify(Object.assign({
+          site: "vibeshield-action-gen",
+          event: ev,
+          path: location.pathname,
+          ref: document.referrer || "",
+          ts: Date.now()
+        }, extra || {}));
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon("https://api.shipbastion.com/v1/telemetry", payload);
+        } else {
+          fetch("https://api.shipbastion.com/v1/telemetry", { method: "POST", body: payload, keepalive: true }).catch(function(){});
+        }
+      } catch (e) {}
+    }
+
+    function cleanDom(raw) {
+      return (raw || "example.com").trim().replace(/^https?:\/\//i, "").split("/")[0] || "example.com";
+    }
+
+    function update() {
+      var d = cleanDom(document.getElementById("dom").value);
+      var c = (document.getElementById("email").value || "").trim() || ("mailto:security@" + d);
+      if (c.indexOf("@") !== -1 && !/^mailto:|^https?:/i.test(c)) c = "mailto:" + c;
+      var l = (document.getElementById("lang").value || "en").trim();
+      var exp = new Date(Date.now() + 365 * 24 * 3600 * 1000).toISOString();
+
+      var secTxt = [
+        "Contact: " + c,
+        "Expires: " + exp,
+        "Preferred-Languages: " + l,
+        "Canonical: https://" + d + "/.well-known/security.txt"
+      ].join("\n");
+      document.getElementById("secOut").textContent = secTxt;
+
+      var stack = document.getElementById("stack").value;
+      var headersArr = [
+        { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Frame-Options", value: "DENY" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" }
+      ];
+      if (stack === "vercel") {
+        document.getElementById("hdrOut").textContent = JSON.stringify({
+          headers: [{ source: "/(.*)", headers: headersArr }]
+        }, null, 2);
+      } else {
+        document.getElementById("hdrOut").textContent =
+          "export default {\n  productionBrowserSourceMaps: false,\n  async headers() {\n    return [{ source: \"/:path*\", headers: " +
+          JSON.stringify(headersArr, null, 2).replace(/\n/g, "\n    ") +
+          " }];\n  }\n};";
+      }
+
+      document.getElementById("scanLiveBtn").href = "https://shipbastion.com/?url=" + encodeURIComponent(d);
+    }
+
+    ["dom", "email", "lang", "stack"].forEach(function(id) {
+      document.getElementById(id).addEventListener("input", update);
+      document.getElementById(id).addEventListener("change", update);
+    });
+
+    document.getElementById("copySecBtn").addEventListener("click", function(e) {
+      navigator.clipboard.writeText(document.getElementById("secOut").textContent || "");
+      e.target.textContent = "Copied security.txt";
+      setTimeout(function(){ e.target.textContent = "Copy security.txt"; }, 1600);
+      opTrack("copy_security_txt");
+    });
+
+    document.getElementById("copyHdrBtn").addEventListener("click", function(e) {
+      navigator.clipboard.writeText(document.getElementById("hdrOut").textContent || "");
+      e.target.textContent = "Copied Headers";
+      setTimeout(function(){ e.target.textContent = "Copy Header Config"; }, 1600);
+      opTrack("copy_headers");
+    });
+
+    document.getElementById("scanLiveBtn").addEventListener("click", function() {
+      opTrack("scan", { target: cleanDom(document.getElementById("dom").value) });
+    });
+
+    update();
+    opTrack("pageview");
+  })();
+  </script>
+</body>
+</html>
